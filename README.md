@@ -949,8 +949,8 @@
         </form>
       </section>
 
-      <!-- RIGHT PANEL: SUMMARY -->
-      <section class="panel panel-right">
+      <!-- RIGHT PANEL: SUMMARY (แสดงเฉพาะตอน Step 4) -->
+      <section class="panel panel-right" id="summaryPanel">
         <div class="panel-header">
           <div class="panel-title">สรุปผลการประเมิน</div>
           <div class="panel-caption">
@@ -1047,23 +1047,33 @@
     const nextBtn = document.getElementById("nextStep");
     const prevBtn = document.getElementById("prevStep");
     const evaluateBtn = document.getElementById("evaluateBtn");
+    const summaryPanel = document.getElementById("summaryPanel");
     let currentStep = 1;
 
     function updateStepView() {
+      // แสดง/ซ่อนเนื้อหาแต่ละ Step
       steps.forEach((s, idx) => {
         s.style.display = idx + 1 === currentStep ? "block" : "none";
       });
+
+      // ไฮไลต์เม็ด Step ด้านบน
       stepPills.forEach((pill) => {
         const stepNum = Number(pill.dataset.step);
         pill.classList.toggle("active", stepNum === currentStep);
       });
 
+      // ปุ่มย้อนกลับ/ถัดไป
       prevBtn.style.display = currentStep === 1 ? "none" : "inline-flex";
       nextBtn.style.display = currentStep === steps.length ? "none" : "inline-flex";
 
       // ปุ่มประเมินผลให้เห็นเฉพาะในขั้นตอนที่ 4
       if (evaluateBtn) {
         evaluateBtn.style.display = currentStep === 4 ? "inline-flex" : "none";
+      }
+
+      // แสดงแผงสรุปผล (ด้านขวา) เฉพาะตอน Step 4 เท่านั้น
+      if (summaryPanel) {
+        summaryPanel.style.display = currentStep === 4 ? "block" : "none";
       }
     }
 
@@ -1088,6 +1098,7 @@
       }
     });
 
+    // เริ่มต้นให้เห็นเฉพาะ Step 1 และซ่อน Summary Panel
     updateStepView();
 
     // Validation before evaluation
